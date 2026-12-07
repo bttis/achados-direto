@@ -11,6 +11,7 @@ export const loja = {
   whatsapp: "https://wa.me/5533998479333",
   email: "achadosdiretobrasil@gmail.com",
   entrega: "15 a 30 dias úteis",
+  cidade: "Governador Valadares – MG",
 } as const;
 
 export type Categoria = {

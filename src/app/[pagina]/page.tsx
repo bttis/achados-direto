@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { BotaoApagarDados } from "@/components/pecas";
 import { loja } from "@/lib/loja";
 
-// Páginas institucionais, com os textos do layout aprovado.
-// Atenção: os avisos de "prévia" precisam ser trocados pelas políticas definitivas antes de abrir as vendas.
+// Páginas institucionais: sobre, envio, trocas e reembolsos, privacidade e atendimento.
+// Os mesmos textos estão cadastrados em Shopify > Configurações > Políticas (aparecem no checkout).
 
 const Whats = () => (
   <a className="text-link" href={loja.whatsapp} target="_blank" rel="noopener noreferrer">
@@ -24,18 +24,27 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
     titulo: "Da origem até você.",
     corpo: (
       <>
-        <p>A Achados Direto é uma loja de moda, calçados e acessórios, com operação sob responsabilidade da BTTIS, CNPJ {loja.cnpj}.</p>
         <p>
-          Nosso espaço reúne diferentes categorias para facilitar a descoberta de peças e a escolha do que combina com cada pessoa. A
-          proposta é apresentar as informações da compra com clareza e acompanhar o pedido até a entrega.
+          A Achados Direto é uma loja de moda, calçados e acessórios, com operação sob responsabilidade da {loja.operacao}, CNPJ{" "}
+          {loja.cnpj}, sediada em {loja.cidade}.
+        </p>
+        <p>
+          Reunimos diferentes categorias para facilitar a descoberta de peças e a escolha do que combina com cada pessoa. Nosso
+          compromisso é apresentar as informações da compra com clareza, com o valor final já informado na página do produto, e
+          acompanhar cada pedido até a entrega.
+        </p>
+        <h2>Como funciona</h2>
+        <p>
+          Grande parte das peças é enviada diretamente da origem até o seu endereço. O valor anunciado já inclui frete, seguro do envio
+          e impostos de importação, e a previsão de entrega é de <strong>{loja.entrega}</strong> após a confirmação do pagamento.
+        </p>
+        <p>
+          O pagamento é processado no checkout seguro da Shopify, e você recebe por e-mail a confirmação do pedido e, depois, o código
+          de rastreio.
         </p>
         <h2>Uma relação próxima</h2>
         <p>
           Fale com a equipe pelo WhatsApp <Whats /> ou pelo e-mail <Email />.
-        </p>
-        <p className="info-note">
-          Esta é uma prévia do layout. O catálogo apresentado é ilustrativo. O endereço, os horários de atendimento e as condições
-          definitivas serão incluídos antes da abertura das compras.
         </p>
       </>
     ),
@@ -44,26 +53,33 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
     titulo: "Envio e entrega",
     corpo: (
       <>
+        <h2>Prazo</h2>
         <p>
-          Para produtos com envio internacional, a proposta da Achados Direto é uma previsão de entrega de{" "}
-          <strong>15 a 30 dias úteis após a confirmação do pagamento</strong>, considerando a preparação e o percurso até o endereço
-          informado.
+          A previsão de entrega é de <strong>{loja.entrega} após a confirmação do pagamento</strong>, considerando a preparação do
+          pedido e o percurso até o endereço informado. Itens com estoque no Brasil, quando houver, terão o prazo específico informado
+          na página do produto.
         </p>
-        <h2>O valor anunciado contempla</h2>
+        <h2>O valor anunciado já inclui</h2>
         <p>
-          Frete, seguro do envio internacional, impostos e encargos. Essas condições serão exibidas na página do produto e no resumo da
-          compra.
+          Frete, seguro do envio e impostos de importação. Você não paga nenhum valor adicional na entrega. Se algum tributo for cobrado
+          indevidamente no recebimento, fale com a gente que cuidamos do reembolso.
         </p>
-        <h2>Acompanhamento do pedido</h2>
+        <h2>Acompanhamento</h2>
         <p>
-          Assim que o código de rastreio estiver disponível, ele será encaminhado ao cliente. A operação BTTIS acompanhará o andamento do
-          envio.
+          Assim que o pedido for despachado, enviamos o código de rastreio para o e-mail usado na compra. Em envios internacionais, o
+          rastreio pode levar alguns dias para mostrar as primeiras atualizações, e é normal o pedido passar por mais de uma
+          transportadora até chegar a você.
         </p>
-        <h2>Estoque nacional</h2>
-        <p>Itens disponíveis no Brasil terão essa informação e seu prazo específico na página do produto.</p>
-        <p className="info-note">
-          Resumo para avaliação do layout, baseado nas condições informadas para a loja. A política completa de frete e entrega será
-          finalizada antes da abertura das compras.
+        <h2>Endereço de entrega</h2>
+        <p>
+          Confira o endereço com atenção no checkout. Se precisar corrigir algum dado, fale com a gente o quanto antes: depois do
+          despacho, nem sempre é possível alterar o destino.
+        </p>
+        <h2>Atrasos e extravios</h2>
+        <p>
+          Se o prazo máximo passar sem a entrega, ou se o rastreio indicar devolução ou extravio, entre em contato pelo WhatsApp <Whats />{" "}
+          ou pelo e-mail <Email />, informando o número do pedido. Nesses casos, reenviamos o produto ou fazemos o reembolso integral,
+          como você preferir.
         </p>
       </>
     ),
@@ -72,14 +88,43 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
     titulo: "Trocas e reembolsos",
     corpo: (
       <>
-        <p>Este espaço receberá as condições de troca, devolução, cancelamento e reembolso da Achados Direto.</p>
         <p>
-          A política será finalizada para a operação da BTTIS, com os canais de solicitação, etapas de atendimento e prazos
-          correspondentes, antes da abertura das compras.
+          Queremos que você fique satisfeito com a sua compra. Estas condições seguem o Código de Defesa do Consumidor e valem para
+          todos os pedidos feitos na Achados Direto.
         </p>
-        <p className="info-note">Esta prévia não recebe pedidos reais nem pagamentos.</p>
-        <a className="button button-dark" href={`mailto:${loja.email}`}>
-          Entrar em contato
+        <h2>Arrependimento: 7 dias</h2>
+        <p>
+          Você pode desistir da compra em até <strong>7 dias corridos após o recebimento</strong>, sem precisar justificar. O produto
+          deve ser devolvido sem sinais de uso, com etiquetas e embalagem original. O reembolso é integral, incluindo o valor pago pelo
+          envio.
+        </p>
+        <h2>Produto com defeito ou diferente do anunciado</h2>
+        <p>
+          Se o produto chegar com defeito, avariado ou diferente do pedido, avise em até <strong>30 dias</strong> após o recebimento
+          (ou 90 dias para produtos duráveis, como relógios, malas e óculos). Você pode escolher entre a troca por outro item igual,
+          quando houver estoque, ou o reembolso integral.
+        </p>
+        <h2>Troca por tamanho ou cor</h2>
+        <p>
+          Dentro do prazo de 7 dias, você pode devolver a peça e fazer um novo pedido com o tamanho ou a cor desejados. Antes de
+          comprar, confira as medidas informadas na página do produto.
+        </p>
+        <h2>Como solicitar</h2>
+        <p>
+          Envie uma mensagem pelo WhatsApp <Whats /> ou pelo e-mail <Email /> com o número do pedido, o motivo e, em caso de defeito,
+          fotos do produto. Respondemos com as instruções de devolução. Nos casos de arrependimento e de defeito, o custo da devolução
+          é da Achados Direto.
+        </p>
+        <h2>Reembolso</h2>
+        <p>
+          Depois de recebermos e conferirmos o produto devolvido, o reembolso é feito pelo mesmo meio de pagamento da compra. No
+          cartão de crédito, o estorno pode aparecer em até duas faturas, conforme o banco emissor. No Pix ou boleto, o valor é
+          devolvido em até 10 dias úteis.
+        </p>
+        <h2>Cancelamento antes do envio</h2>
+        <p>Pedidos ainda não despachados podem ser cancelados a qualquer momento, com reembolso integral.</p>
+        <a className="button button-dark" href={loja.whatsapp} target="_blank" rel="noopener noreferrer">
+          Solicitar pelo WhatsApp
         </a>
       </>
     ),
@@ -89,18 +134,39 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
     corpo: (
       <>
         <p>
-          Esta prévia utiliza o armazenamento local do seu navegador para lembrar os favoritos e os itens da sacola de demonstração.
-          Esses dados não são enviados a um cadastro de clientes.
+          Esta política explica como a {loja.operacao} (CNPJ {loja.cnpj}), responsável pela Achados Direto, trata os seus dados
+          pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+        </p>
+        <h2>Dados que coletamos</h2>
+        <p>
+          Ao fazer um pedido, coletamos nome, e-mail, telefone, CPF e endereço de entrega, informados por você no checkout. Os dados do
+          cartão ou do pagamento são processados diretamente pela Shopify e pelo provedor de pagamento: a Achados Direto não armazena
+          esses dados.
         </p>
         <p>
-          O layout não solicita dados de pagamento e não contém formulário de cadastro. Ao abrir um link de e-mail, a mensagem será
-          preparada no aplicativo de e-mail escolhido por você.
+          Neste navegador, guardamos os seus favoritos e um identificador da sacola de compras, para que eles continuem aqui quando você
+          voltar. Também podemos registrar dados técnicos de navegação, como páginas visitadas e tipo de dispositivo, para manter o site
+          seguro e funcionando.
         </p>
-        <h2>Política definitiva</h2>
+        <h2>Para que usamos</h2>
         <p>
-          A política completa de privacidade será preparada para a operação da BTTIS e para os serviços efetivamente utilizados na loja,
-          antes da habilitação das compras.
+          Para processar e entregar os pedidos, enviar a confirmação e o rastreio, prestar atendimento, cumprir obrigações legais e
+          fiscais e prevenir fraudes. Só enviamos novidades e ofertas por e-mail se você autorizar no checkout, e você pode cancelar a
+          qualquer momento.
         </p>
+        <h2>Com quem compartilhamos</h2>
+        <p>
+          Apenas com quem precisa dos dados para concluir o seu pedido: a Shopify (plataforma da loja e do checkout), o provedor de
+          pagamento, as transportadoras e os fornecedores responsáveis pelo envio, além de autoridades, quando exigido por lei. Não
+          vendemos os seus dados.
+        </p>
+        <h2>Seus direitos</h2>
+        <p>
+          Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, ou revogar um consentimento, pelo e-mail <Email />.
+          Alguns dados de pedidos precisam ser mantidos pelo prazo exigido pela legislação fiscal.
+        </p>
+        <h2>Dados guardados neste navegador</h2>
+        <p>Você pode apagar agora os favoritos e a sacola salvos neste navegador:</p>
         <BotaoApagarDados />
       </>
     ),
@@ -114,6 +180,8 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
         </p>
         <p>
           <strong>CNPJ:</strong> {loja.cnpj}
+          <br />
+          <strong>Cidade:</strong> {loja.cidade}
         </p>
         <div className="contact-options">
           <a className="button button-dark" href={loja.whatsapp} target="_blank" rel="noopener noreferrer">
@@ -128,10 +196,11 @@ const paginas: Record<string, { titulo: string; corpo: ReactNode }> = {
           <br />
           <strong>E-mail:</strong> <Email />
         </p>
-        <p>Para falar sobre um pedido existente, tenha o número do pedido em mãos e conte para a equipe como podemos ajudar.</p>
-        <p className="info-note">
-          O endereço e os horários de atendimento serão acrescentados na próxima etapa, junto com as condições completas do SAC.
+        <p>
+          Atendemos de segunda a sexta-feira, em horário comercial. Mensagens recebidas fora desse horário são respondidas no próximo
+          dia útil.
         </p>
+        <p>Para falar sobre um pedido existente, tenha o número do pedido em mãos e conte para a equipe como podemos ajudar.</p>
       </>
     ),
   },
