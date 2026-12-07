@@ -3,6 +3,7 @@
 
 export const loja = {
   marca: "Achados Direto",
+  site: "https://www.achadosdireto.com.br",
   slogan: "Da origem até você",
   operacao: "BTTIS",
   cnpj: "33.657.781/0001-40",
